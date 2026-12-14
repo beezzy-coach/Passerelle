@@ -18,7 +18,7 @@ Le squelette fonctionne déjà de bout en bout (connexion → annuaire, actualit
 
 | Couche | Techno |
 |---|---|
-| Backend | PHP 8.3, Symfony 7.3 (Security, Workflow, Form, Validator) |
+| Backend | PHP 8.4, Symfony 8.2 (Security, Workflow, Form, Validator) |
 | Données | Doctrine ORM 3, PostgreSQL 16 (SQLite pour les tests) |
 | Interface | Twig, HTML sémantique, une seule feuille CSS, sans framework JavaScript |
 | Qualité | PHPUnit, PHPStan, audit d'accessibilité axe-core + Playwright dans la CI |
