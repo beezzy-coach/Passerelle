@@ -7,3 +7,5 @@
 .DS_Store
 .idea/
 .vscode/
+/site/
+/tools/demo-statique/node_modules/

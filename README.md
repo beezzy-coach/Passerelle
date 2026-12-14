@@ -24,6 +24,10 @@ Le squelette fonctionne déjà de bout en bout (connexion → annuaire, actualit
 | Qualité | PHPUnit, PHPStan, audit d'accessibilité axe-core + Playwright dans la CI |
 | Infra locale | Docker Compose (FrankenPHP, PostgreSQL, Mailpit, Adminer) |
 
+## 👀 Démo en ligne
+
+Une copie figée de l'intranet, avec les données fictives, est publiée à chaque mise à jour : **https://beezzy-coach.github.io/Passerelle/**. La connexion et les formulaires y sont désactivés ; pour tout essayer, lancez Passerelle en local.
+
 ## 🚀 Démarrage rapide
 
 **Prérequis :** [Docker Desktop](https://www.docker.com/products/docker-desktop/) et Git. C'est tout.

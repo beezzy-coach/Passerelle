@@ -1,0 +1,62 @@
+# Publie une démo statique de Passerelle sur GitHub Pages (copie figée des pages, données fictives).
+# La connexion et les formulaires y sont désactivés : pour tout essayer, lancez l'intranet en local.
+name: Démo GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: intl, pdo_sqlite
+          coverage: none
+      - run: composer install --no-interaction --prefer-dist --no-progress
+      - name: Lancer l'intranet avec la base de démo
+        run: |
+          echo 'DATABASE_URL="sqlite:///%kernel.project_dir%/var/demo.db"' > .env.local
+          php bin/console doctrine:schema:update --force
+          php bin/console app:demo:seed
+          php -S 127.0.0.1:8000 -t public > /tmp/server.log 2>&1 &
+          sleep 2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Exporter les pages
+        working-directory: tools/demo-statique
+        env:
+          BASE_URL: http://127.0.0.1:8000
+          PUBLIC_BASE: /${{ github.event.repository.name }}/
+          OUT: ../../site
+        run: |
+          npm install
+          npx playwright install --with-deps chromium
+          npm run export
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
