@@ -41,10 +41,9 @@ jobs:
           coverage: none
       - run: composer install --no-interaction --prefer-dist --no-progress
       - name: Lancer l'intranet avec la base de démo
-        env:
-          APP_ENV: dev
-          DATABASE_URL: sqlite:///${{ github.workspace }}/var/a11y.db
         run: |
+          # le serveur intégré de PHP ne transmet pas les variables d'environnement : on passe par .env.local
+          echo 'DATABASE_URL="sqlite:///%kernel.project_dir%/var/a11y.db"' > .env.local
           php bin/console doctrine:schema:update --force --complete
           php bin/console app:demo:seed --employees=40
           php -S 127.0.0.1:8000 -t public > /tmp/server.log 2>&1 &
