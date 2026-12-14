@@ -9,7 +9,8 @@ const BASE = process.env.BASE_URL ?? 'http://localhost:8000';
 const PAGES = ['/', '/annuaire', '/actualites', '/salles', '/amenagements', '/amenagements/nouvelle', '/preferences', '/accessibilite'];
 
 const browser = await chromium.launch();
-const page = await browser.newPage();
+const context = await browser.newContext();
+const page = await context.newPage();
 
 await page.goto(`${BASE}/connexion`);
 const loginViolations = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze();
