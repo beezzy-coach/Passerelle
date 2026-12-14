@@ -16,8 +16,13 @@ await page.goto(`${BASE}/connexion`);
 const loginViolations = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze();
 await page.fill('#username', 'nadia.benali@passerelle.test');
 await page.fill('#password', 'demo');
-await page.click('button[type=submit]');
-await page.waitForURL(`${BASE}/`);
+await Promise.all([page.waitForLoadState('load'), page.click('button[type=submit]')]);
+await page.waitForTimeout(500);
+if (page.url().includes('/connexion')) {
+  console.error('Connexion impossible :', page.url());
+  console.error((await page.locator('main').innerText()).slice(0, 500));
+  process.exit(2);
+}
 
 let blocking = 0;
 const report = (url, violations) => {

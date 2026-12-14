@@ -60,3 +60,6 @@ jobs:
           npm install
           npx playwright install --with-deps chromium
           npm test
+      - name: Journal du serveur (en cas d'échec)
+        if: failure()
+        run: tail -n 60 /tmp/server.log
