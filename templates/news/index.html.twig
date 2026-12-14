@@ -1,0 +1,14 @@
+{% extends 'base.html.twig' %}
+{% block title %}Actualités – Passerelle{% endblock %}
+{% block body %}
+<h1>Actualités</h1>
+<ul class="liste-actus">
+    {% for item in news %}
+        <li class="carte">
+            <h2><a href="{{ path('app_news_show', {id: item.id}) }}">{{ item.title }}</a></h2>
+            <p class="discret">Publié le {{ item.publishedAt|date('d/m/Y') }} par {{ item.author.fullName }}</p>
+            {% if item.easyReadSummary %}<p><span class="etiquette">Facile à lire</span> {{ item.easyReadSummary }}</p>{% endif %}
+        </li>
+    {% endfor %}
+</ul>
+{% endblock %}

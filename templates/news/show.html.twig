@@ -1,0 +1,12 @@
+{% extends 'base.html.twig' %}
+{% block title %}{{ item.title }} – Actualités – Passerelle{% endblock %}
+{% block body %}
+<p><a href="{{ path('app_news') }}">Toutes les actualités</a></p>
+<article>
+    <h1>{{ item.title }}</h1>
+    <p class="discret">Publié le {{ item.publishedAt|date('d/m/Y') }} par {{ item.author.fullName }}</p>
+    {# TODO: À implémenter par le développeur (PAS-009) — afficher le résumé FALC en tête d'article, dans un encadré « En bref, facile à lire » #}
+    {# TODO: À implémenter par le développeur (PAS-029) — bouton « Écouter l'article » (synthèse vocale, sans service externe) #}
+    {% for paragraph in item.body|split("\n\n") %}<p>{{ paragraph }}</p>{% endfor %}
+</article>
+{% endblock %}

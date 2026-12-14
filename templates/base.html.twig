@@ -1,0 +1,51 @@
+{% set prefs = app.user ? app.user.preferences : {} %}
+<!DOCTYPE html>
+<html lang="fr" class="{{ (prefs.contrast|default('normal')) == 'high' ? 'contraste-renforce' }} texte-{{ prefs.textSize|default(100) }} {{ prefs.reduceMotion|default(false) ? 'sans-animation' }}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    {# TODO: À implémenter par le développeur (PAS-005) — un titre unique par page : « Page – Rubrique – Passerelle » #}
+    <title>{% block title %}Passerelle{% endblock %}</title>
+    <link rel="stylesheet" href="{{ asset('css/app.css') }}">
+</head>
+<body>
+    {# TODO: À implémenter par le développeur (PAS-001) — lien d'évitement « Aller au contenu » (premier élément focalisable) #}
+    <header class="entete">
+        <a href="{{ path('app_home') }}" class="logo">Passerelle<span class="visually-hidden"> – accueil</span></a>
+        {% if app.user %}
+        <nav aria-label="Menu principal">
+            <ul>
+                {# TODO: À implémenter par le développeur (PAS-008) — aria-current="page" sur le lien de la rubrique courante #}
+                <li><a href="{{ path('app_home') }}">Accueil</a></li>
+                <li><a href="{{ path('app_directory') }}">Annuaire</a></li>
+                <li><a href="{{ path('app_news') }}">Actualités</a></li>
+                <li><a href="{{ path('app_rooms') }}">Salles</a></li>
+                {# TODO: À implémenter par le développeur (PAS-017) — rubrique « Documents » #}
+                <li><a href="{{ path('app_accommodation') }}">Aménagements</a></li>
+                {% if is_granted('ROLE_REFERENT') or is_granted('ROLE_RH') %}
+                    <li><a href="{{ path('app_accommodation_queue') }}">Demandes à traiter</a></li>
+                {% endif %}
+            </ul>
+        </nav>
+        <div class="compte">
+            <a href="{{ path('app_preferences') }}">Préférences d'affichage</a>
+            <a href="{{ path('app_logout') }}">Se déconnecter <span class="visually-hidden">({{ app.user.fullName }})</span></a>
+        </div>
+        {% endif %}
+    </header>
+
+    <main id="contenu">
+        {% for type, messages in app.flashes %}
+            {% for message in messages %}
+                <div class="message message-{{ type }}" role="{{ type == 'error' ? 'alert' : 'status' }}">{{ message }}</div>
+            {% endfor %}
+        {% endfor %}
+        {% block body %}{% endblock %}
+    </main>
+
+    <footer class="pied">
+        <a href="{{ path('app_accessibility') }}">Accessibilité : partiellement conforme</a>
+        <span>Passerelle · intranet open source</span>
+    </footer>
+</body>
+</html>

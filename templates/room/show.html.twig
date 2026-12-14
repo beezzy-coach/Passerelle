@@ -1,0 +1,27 @@
+{% extends 'base.html.twig' %}
+{% block title %}Salle {{ room.name }} – Salles – Passerelle{% endblock %}
+{% block body %}
+<p><a href="{{ path('app_rooms') }}">Toutes les salles</a></p>
+<h1>Salle {{ room.name }}</h1>
+<p>{{ room.capacity }} places · {{ room.accessibilityFeatures is empty ? 'aucun équipement d\'accessibilité' : room.accessibilityFeatures|join(', ') }}</p>
+<div class="grille">
+    <section class="carte" aria-labelledby="titre-reserver">
+        <h2 id="titre-reserver">Réserver</h2>
+        {{ form_start(form) }}
+            {{ form_row(form.date) }}
+            {{ form_row(form.start) }}
+            {{ form_row(form.end) }}
+            {{ form_row(form.purpose) }}
+            <button type="submit" class="bouton">Réserver la salle</button>
+        {{ form_end(form) }}
+    </section>
+    <section class="carte" aria-labelledby="titre-planning">
+        <h2 id="titre-planning">Prochaines réservations</h2>
+        {% if bookings is empty %}<p>Aucune réservation.</p>{% else %}
+        <ul class="liste">
+            {% for b in bookings %}<li>{{ b.startAt|date('d/m/Y') }}, de {{ b.startAt|date('H:i') }} à {{ b.endAt|date('H:i') }} : {{ b.purpose }}</li>{% endfor %}
+        </ul>
+        {% endif %}
+    </section>
+</div>
+{% endblock %}

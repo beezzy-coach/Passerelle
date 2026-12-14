@@ -1,0 +1,20 @@
+{% extends 'base.html.twig' %}
+{% block title %}Demandes à traiter – Passerelle{% endblock %}
+{% block body %}
+<h1>Demandes d'aménagement à traiter</h1>
+<table class="tableau">
+    <caption>{{ requests|length }} demande{{ requests|length > 1 ? 's' }} ouverte{{ requests|length > 1 ? 's' }}, des plus anciennes aux plus récentes</caption>
+    <thead><tr><th scope="col">Demande</th><th scope="col">Salarié</th><th scope="col">Type</th><th scope="col">Envoyée le</th><th scope="col">Étape</th></tr></thead>
+    <tbody>
+    {% for r in requests %}
+        <tr>
+            <th scope="row"><a href="{{ path('app_accommodation_show', {id: r.id}) }}">N° {{ r.id }}</a></th>
+            <td>{{ r.requester.fullName }}</td>
+            <td>{{ r.categoryLabel }}</td>
+            <td>{{ r.createdAt|date('d/m/Y') }}</td>
+            <td>{{ r.statusLabel }}</td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

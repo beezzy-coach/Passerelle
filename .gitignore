@@ -1,0 +1,9 @@
+/vendor/
+/var/
+/.env.local
+/.env.*.local
+/.phpunit.cache/
+/tests/a11y/node_modules/
+.DS_Store
+.idea/
+.vscode/

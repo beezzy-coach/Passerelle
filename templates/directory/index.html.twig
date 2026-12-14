@@ -1,0 +1,26 @@
+{% extends 'base.html.twig' %}
+{% block title %}Annuaire – Passerelle{% endblock %}
+{% block body %}
+<h1>Annuaire</h1>
+<form method="get" role="search" class="recherche">
+    <label for="q">Rechercher un collègue (nom, prénom ou poste)</label>
+    <input type="search" id="q" name="q" value="{{ query }}">
+    <button type="submit" class="bouton">Rechercher</button>
+</form>
+{# TODO: À implémenter par le développeur (PAS-016) — annoncer le nombre de résultats aux lecteurs d'écran (aria-live) #}
+<p>{{ people|length }} résultat{{ people|length > 1 ? 's' }}</p>
+<table class="tableau">
+    <caption class="visually-hidden">Collègues trouvés</caption>
+    <thead><tr><th scope="col">Nom</th><th scope="col">Poste</th><th scope="col">Service</th><th scope="col">Téléphone</th></tr></thead>
+    <tbody>
+    {% for p in people %}
+        <tr>
+            <th scope="row"><a href="{{ path('app_directory_show', {id: p.id}) }}">{{ p.fullName }}</a></th>
+            <td>{{ p.jobTitle }}</td>
+            <td>{{ p.department.name }}</td>
+            <td>{{ p.phone }}</td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

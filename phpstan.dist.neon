@@ -1,0 +1,5 @@
+parameters:
+    # TODO: À implémenter par le développeur (PAS-024) — monter au niveau 6 avec les extensions Symfony et Doctrine
+    level: 3
+    paths:
+        - src

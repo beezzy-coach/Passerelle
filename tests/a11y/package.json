@@ -1,0 +1,10 @@
+{
+  "name": "passerelle-a11y",
+  "private": true,
+  "type": "module",
+  "scripts": { "test": "node audit.mjs" },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.10.1",
+    "playwright": "^1.49.1"
+  }
+}

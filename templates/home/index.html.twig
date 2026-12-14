@@ -1,0 +1,34 @@
+{% extends 'base.html.twig' %}
+{% block title %}Accueil – Passerelle{% endblock %}
+{% block body %}
+<h1>Bonjour {{ app.user.firstName }}</h1>
+{# TODO: À implémenter par le développeur (PAS-003) — version « facile à lire et à comprendre » (FALC) de cette page #}
+<div class="grille">
+    <section class="carte" aria-labelledby="titre-actus">
+        <h2 id="titre-actus">Dernières actualités</h2>
+        <ul class="liste">
+            {% for item in news %}
+                <li><a href="{{ path('app_news_show', {id: item.id}) }}">{{ item.title }}</a> <span class="discret">{{ item.publishedAt|date('d/m/Y') }}</span></li>
+            {% endfor %}
+        </ul>
+        <p><a href="{{ path('app_news') }}">Toutes les actualités</a></p>
+    </section>
+    <section class="carte" aria-labelledby="titre-resa">
+        <h2 id="titre-resa">Mes prochaines réservations</h2>
+        {% if bookings is empty %}
+            <p>Aucune réservation à venir. <a href="{{ path('app_rooms') }}">Réserver une salle</a></p>
+        {% else %}
+            <ul class="liste">
+                {% for b in bookings %}
+                    <li>{{ b.startAt|date('d/m à H:i') }} – salle {{ b.room.name }} ({{ b.purpose }})</li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+    </section>
+    <section class="carte" aria-labelledby="titre-amen">
+        <h2 id="titre-amen">Mes demandes d'aménagement</h2>
+        <p>{{ myRequests|length }} demande{{ myRequests|length > 1 ? 's' }} en cours ou terminée{{ myRequests|length > 1 ? 's' }}.</p>
+        <p><a href="{{ path('app_accommodation') }}">Voir mes demandes</a></p>
+    </section>
+</div>
+{% endblock %}

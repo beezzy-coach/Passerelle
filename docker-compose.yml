@@ -1,0 +1,59 @@
+# =============================================================================
+# Passerelle — environnement de développement local
+#
+#   docker compose up --build
+#
+#   - Intranet            : http://localhost:8000   (nadia.benali@passerelle.test / demo)
+#   - Mailpit (e-mails)   : http://localhost:8025
+#   - Adminer (UI SQL)    : http://localhost:8080   (serveur : db, utilisateur / mot de passe / base : passerelle)
+# =============================================================================
+
+services:
+  php:
+    build:
+      context: .
+      dockerfile: docker/php/Dockerfile
+    container_name: passerelle-php
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER:-passerelle}:${POSTGRES_PASSWORD:-passerelle}@db:5432/${POSTGRES_DB:-passerelle}?serverVersion=16&charset=utf8
+      MAILER_DSN: smtp://mailpit:1025
+    ports:
+      - "8000:80"
+    volumes:
+      - ./:/app
+      - vendor:/app/vendor
+
+  db:
+    image: postgres:16-alpine
+    container_name: passerelle-db
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-passerelle}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-passerelle}
+      POSTGRES_DB: ${POSTGRES_DB:-passerelle}
+    ports:
+      - "5432:5432"
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-passerelle}"]
+      interval: 5s
+      retries: 10
+
+  mailpit:
+    image: axllent/mailpit
+    container_name: passerelle-mailpit
+    ports:
+      - "8025:8025"
+
+  adminer:
+    image: adminer:4
+    container_name: passerelle-adminer
+    ports:
+      - "8080:8080"
+
+volumes:
+  db-data:
+  vendor:

@@ -1,0 +1,25 @@
+{% extends 'base.html.twig' %}
+{% block title %}Demande n° {{ item.id }} – Aménagements – Passerelle{% endblock %}
+{% block body %}
+<p><a href="{{ path(is_granted('ROLE_REFERENT') or is_granted('ROLE_RH') ? 'app_accommodation_queue' : 'app_accommodation') }}">Retour aux demandes</a></p>
+<h1>Demande n° {{ item.id }}</h1>
+<dl class="fiche">
+    <dt>Demandeur</dt><dd>{{ item.requester.fullName }}, {{ item.requester.jobTitle }}</dd>
+    <dt>Type</dt><dd>{{ item.categoryLabel }}</dd>
+    <dt>Envoyée le</dt><dd>{{ item.createdAt|date('d/m/Y') }}</dd>
+    <dt>Étape actuelle</dt><dd><strong>{{ item.statusLabel }}</strong></dd>
+</dl>
+<h2>Besoin exprimé</h2>
+<p class="carte">{{ item.description|nl2br }}</p>
+{% if transitions is not empty %}
+    <h2>Faire avancer la demande</h2>
+    <div class="actions">
+    {% for name, label in transitions %}
+        <form method="post" action="{{ path('app_accommodation_transition', {id: item.id, transition: name}) }}">
+            <input type="hidden" name="_token" value="{{ csrf_token('transition' ~ item.id) }}">
+            <button type="submit" class="bouton{{ name == 'refuse' ? ' secondaire' }}">{{ label }}</button>
+        </form>
+    {% endfor %}
+    </div>
+{% endif %}
+{% endblock %}

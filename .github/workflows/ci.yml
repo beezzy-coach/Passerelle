@@ -1,0 +1,62 @@
+# Intégration continue : vérifie chaque Pull Request.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  php:
+    name: PHP (PHPStan, PHPUnit)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: intl, pdo_sqlite
+          coverage: none
+      - run: composer install --no-interaction --prefer-dist --no-progress
+      - run: php bin/console lint:container
+      - run: php bin/console lint:twig templates
+      - run: vendor/bin/phpstan analyse --no-progress
+      - name: Base de démo SQLite pour les tests
+        run: |
+          php bin/console doctrine:schema:update --force --complete --env=test
+          php bin/console app:demo:seed --env=test --employees=40
+      - run: vendor/bin/phpunit
+
+  accessibility:
+    name: Accessibilité (axe-core)
+    runs-on: ubuntu-latest
+    # TODO: À implémenter par le développeur (PAS-015) — rendre ce job bloquant (retirer continue-on-error) une fois les violations corrigées
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: intl, pdo_sqlite
+          coverage: none
+      - run: composer install --no-interaction --prefer-dist --no-progress
+      - name: Lancer l'intranet avec la base de démo
+        env:
+          APP_ENV: dev
+          DATABASE_URL: sqlite:///${{ github.workspace }}/var/a11y.db
+        run: |
+          php bin/console doctrine:schema:update --force --complete
+          php bin/console app:demo:seed --employees=40
+          php -S 127.0.0.1:8000 -t public > /tmp/server.log 2>&1 &
+          sleep 2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Audit axe-core
+        working-directory: tests/a11y
+        env:
+          BASE_URL: http://127.0.0.1:8000
+        run: |
+          npm install
+          npx playwright install --with-deps chromium
+          npm test

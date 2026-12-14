@@ -1,0 +1,31 @@
+{% extends 'base.html.twig' %}
+{% block title %}Salles – Passerelle{% endblock %}
+{% block body %}
+<h1>Réserver une salle</h1>
+{{ form_start(filter, {attr: {class: 'filtres'}}) }}
+    <fieldset>
+        <legend>Équipements d'accessibilité nécessaires</legend>
+        {{ form_row(filter.wheelchairAccessible) }}
+        {{ form_row(filter.hearingLoop) }}
+        {{ form_row(filter.adjustableDesk) }}
+        {{ form_row(filter.captionedVideo) }}
+    </fieldset>
+    {{ form_row(filter.minCapacity) }}
+    <button type="submit" class="bouton">Filtrer les salles</button>
+{{ form_end(filter) }}
+
+<table class="tableau">
+    <caption>{{ rooms|length }} salle{{ rooms|length > 1 ? 's' }}</caption>
+    <thead><tr><th scope="col">Salle</th><th scope="col">Étage</th><th scope="col">Places</th><th scope="col">Accessibilité</th></tr></thead>
+    <tbody>
+    {% for room in rooms %}
+        <tr>
+            <th scope="row"><a href="{{ path('app_room_show', {id: room.id}) }}">{{ room.name }}</a></th>
+            <td>{{ room.floor == 0 ? 'Rez-de-chaussée' : room.floor ~ (room.floor == 1 ? 'er' : 'e') ~ ' étage' }}</td>
+            <td>{{ room.capacity }}</td>
+            <td>{{ room.accessibilityFeatures is empty ? 'Aucun équipement' : room.accessibilityFeatures|join(', ') }}</td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

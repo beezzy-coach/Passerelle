@@ -1,0 +1,11 @@
+{% extends 'base.html.twig' %}
+{% block title %}Nouvelle demande d'aménagement – Passerelle{% endblock %}
+{% block body %}
+<h1>Demander un aménagement de poste</h1>
+<p>Votre demande sera lue uniquement par le référent handicap et le service RH.</p>
+{{ form_start(form) }}
+    {{ form_row(form.category) }}
+    {{ form_row(form.description) }}
+    <button type="submit" class="bouton">Envoyer ma demande</button>
+{{ form_end(form) }}
+{% endblock %}

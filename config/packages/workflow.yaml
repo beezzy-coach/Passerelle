@@ -1,0 +1,32 @@
+# Circuit d'une demande d'aménagement de poste (voir wiki, page « Demandes d'aménagement »)
+framework:
+    workflows:
+        accommodation_request:
+            type: state_machine
+            audit_trail:
+                enabled: true
+            marking_store:
+                type: method
+                property: status
+            supports:
+                - App\Entity\AccommodationRequest
+            initial_marking: submitted
+            places:
+                - submitted     # envoyée par le salarié
+                - under_review  # prise en charge par le référent handicap
+                - with_hr       # transmise aux RH pour mise en œuvre
+                - refused       # refusée (motif obligatoire, voir PAS-020)
+                - implemented   # aménagement en place
+            transitions:
+                take_charge:
+                    from: submitted
+                    to: under_review
+                forward_to_hr:
+                    from: under_review
+                    to: with_hr
+                refuse:
+                    from: under_review
+                    to: refused
+                implement:
+                    from: with_hr
+                    to: implemented

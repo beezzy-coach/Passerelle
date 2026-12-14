@@ -1,0 +1,25 @@
+{% extends 'base.html.twig' %}
+{% block title %}Mes demandes d'aménagement – Passerelle{% endblock %}
+{% block body %}
+<h1>Mes demandes d'aménagement de poste</h1>
+<p>Vos demandes sont confidentielles : seuls le référent handicap et le service RH peuvent les lire. Votre responsable n'y a pas accès.</p>
+<p><a href="{{ path('app_accommodation_new') }}" class="bouton">Faire une demande</a></p>
+{% if requests is empty %}
+    <p>Vous n'avez pas encore fait de demande.</p>
+{% else %}
+<table class="tableau">
+    <caption class="visually-hidden">Mes demandes</caption>
+    <thead><tr><th scope="col">Demande</th><th scope="col">Type</th><th scope="col">Envoyée le</th><th scope="col">Étape</th></tr></thead>
+    <tbody>
+    {% for r in requests %}
+        <tr>
+            <th scope="row"><a href="{{ path('app_accommodation_show', {id: r.id}) }}">Demande n° {{ r.id }}</a></th>
+            <td>{{ r.categoryLabel }}</td>
+            <td>{{ r.createdAt|date('d/m/Y') }}</td>
+            <td>{{ r.statusLabel }}</td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,13 @@
+{% extends 'base.html.twig' %}
+{% block title %}Préférences d'affichage – Passerelle{% endblock %}
+{% block body %}
+<h1>Préférences d'affichage</h1>
+<p>Ces réglages s'appliquent à toutes les pages de l'intranet, sur tous vos appareils.</p>
+{{ form_start(form) }}
+    {{ form_row(form.contrast) }}
+    {{ form_row(form.textSize) }}
+    {{ form_row(form.reduceMotion) }}
+    {{ form_row(form.dyslexicFont) }}
+    <button type="submit" class="bouton">Enregistrer</button>
+{{ form_end(form) }}
+{% endblock %}

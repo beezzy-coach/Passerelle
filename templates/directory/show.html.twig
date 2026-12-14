@@ -1,0 +1,22 @@
+{% extends 'base.html.twig' %}
+{% block title %}{{ person.fullName }} – Annuaire – Passerelle{% endblock %}
+{% block body %}
+<p><a href="{{ path('app_directory') }}">Retour à l'annuaire</a></p>
+<h1>{{ person.fullName }}</h1>
+<dl class="fiche">
+    <dt>Poste</dt><dd>{{ person.jobTitle }}</dd>
+    <dt>Service</dt><dd>{{ person.department.name }}</dd>
+    <dt>E-mail</dt><dd><a href="mailto:{{ person.email }}">{{ person.email }}</a></dd>
+    <dt>Téléphone</dt><dd>{{ person.phone ?? 'Non renseigné' }}</dd>
+    <dt>Bureau</dt><dd>{{ person.office ?? 'Non renseigné' }}</dd>
+    {% if person.manager %}
+        <dt>Responsable</dt><dd><a href="{{ path('app_directory_show', {id: person.manager.id}) }}">{{ person.manager.fullName }}</a></dd>
+    {% endif %}
+</dl>
+{% if team is not empty %}
+    <h2>Équipe ({{ team|length }})</h2>
+    <ul class="liste">
+        {% for m in team %}<li><a href="{{ path('app_directory_show', {id: m.id}) }}">{{ m.fullName }}</a>, {{ m.jobTitle }}</li>{% endfor %}
+    </ul>
+{% endif %}
+{% endblock %}
